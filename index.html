@@ -7,7 +7,7 @@
     <title>Martini by Nidhi | Luxury Gifting</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link
-        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Montserrat:wght@300;400;500;600&display=swap"
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600;700&family=Lora:wght@400;500;600&display=swap"
         rel="stylesheet">
     <style>
         * {
@@ -17,12 +17,13 @@
         }
 
         body {
-            font-family: 'Amiri', serif;
-            /* font-family: 'Montserrat', sans-serif; */
-            color: #333;
-            line-height: 1.6;
+            font-family: 'Poppins', sans-serif;
+            
+            color: #2c2c2c;
+            line-height: 1.7;
             padding-top: 90px;
             overflow-x: hidden;
+            font-weight: 400;
         }
 
         h1,
@@ -30,8 +31,8 @@
         h3,
         h4 {
             font-family: 'Playfair Display', serif;
-            font-style: italic;
-            font-weight: 600;
+            font-weight: 700;
+            letter-spacing: -0.5px;
         }
 
         /* HEADER */
@@ -59,7 +60,11 @@
         }
 
         #p1 {
-            color: rgb(21, 18, 21);
+            color: rgb(200, 196, 197);
+            font-size: 18px;
+            font-family: 'Dancing Script', cursive;
+            font-style: oblique;
+            font-style: italic;
         }
 
         .logo {
@@ -72,9 +77,9 @@
         .logo-image {
             height: 60px;
             width: 60px;
-            border-radius: 50%;
-            padding: 5px;
-            background: linear-gradient(135deg, #933d75 0%, #a16c8c 100%);
+            border-radius: 80%;
+            padding: 2px;
+            background: linear-gradient(135deg, #c642b4 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -114,10 +119,12 @@
             text-decoration: none;
             color: #555;
             font-weight: 500;
-            font-size: 15px;
+            font-size: 16px;
             transition: all 0.3s ease;
             position: relative;
             padding: 5px 0;
+            font-family: 'Dancing Script', cursive;
+            font-style: oblique;
         }
 
         .nav-links a:hover {
@@ -176,7 +183,7 @@
         }
 
         .hero-content {
-            max-width: 600px;
+            max-width: 700px;
             animation: fadeInUp 1s ease-out;
             margin-top: -20px;
             margin-right: 50px;
@@ -205,8 +212,11 @@
 
         /* BUTTONS */
         .primary-btn {
-            background: linear-gradient(135deg, #da1467 0%, #933d75 100%);
-            color: rgb(11, 11, 11);
+            background-color: #800020;
+            background: linear-gradient(135deg, #da1467 0%, #933d75 100%, #da1467 0%);
+            color: white;
+            font-size: 16px;
+            font-family: 'Playfair Display', serif;
             padding: 16px 36px;
             border: none;
             cursor: pointer;
@@ -220,7 +230,7 @@
         }
 
         .primary-btn:hover {
-            transform: translateY(-3px);
+            transform: translateY(-3px) scale(1.05);
             box-shadow: 0 6px 20px rgba(218, 20, 103, 0.4);
         }
 
@@ -228,18 +238,20 @@
             background: transparent;
             border: 2px solid rgba(233, 9, 102, 0.91);
             padding: 14px 34px;
-            font-size: 16px;
             font-style: italic;
             font-weight: 600;
             color: white;
             cursor: pointer;
             border-radius: 30px;
             transition: all 0.3s ease;
+            font-size: 16px;
+            font-family: 'Playfair Display', serif;
+            font-style: oblique;
         }
 
         .secondary-btn:hover {
             background: rgba(255, 255, 255, 0.1);
-            transform: translateY(-3px);
+            transform: translateY(-3px) scale(1.05);
         }
 
         /* ABOUT SECTION */
@@ -255,6 +267,7 @@
             color: #933d75;
             position: relative;
             display: inline-block;
+            animation: fadeInDown 0.8s ease-out;
         }
 
         .about h2::after {
@@ -270,10 +283,13 @@
 
         .about p {
             font-size: 18px;
-            max-width: 800px;
+            font-family: 'Dancing Script', cursive;
+            font-style: oblique;
+            max-width: 1500px;
             margin: 0 auto 40px;
             color: #666;
             line-height: 1.8;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
         }
 
         /* FEATURES SECTION */
@@ -294,7 +310,23 @@
             transition: all 0.4s ease;
             position: relative;
             overflow: hidden;
-            z-index: 1;
+            animation: bounceIn 2s ease-out backwards;
+        }
+
+        .feature-card:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .feature-card:nth-child(2) {
+            animation-delay: 0.3s;
+        }
+
+        .feature-card:nth-child(3) {
+            animation-delay: 0.5s;
+        }
+
+        .feature-card:nth-child(4) {
+            animation-delay: 0.7s;
         }
 
         .feature-card::before {
@@ -309,7 +341,7 @@
         }
 
         .feature-card:hover {
-            transform: translateY(-10px);
+            transform: translateY(-15px) rotateY(20deg);
             box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
         }
 
@@ -322,6 +354,11 @@
             font-size: 40px;
             color: #da1467;
             margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover i {
+            animation: rotate 0.8s ease-out;
         }
 
         .feature-card h3 {
@@ -343,7 +380,7 @@
         .collections {
             padding: 100px 60px;
             text-align: center;
-            background: white;
+            background: rgb(211, 201, 201);
         }
 
         .section-title {
@@ -367,6 +404,8 @@
 
         .section-subtitle {
             font-size: 18px;
+            font-family: 'Dancing Script', cursive;
+            font-style: oblique;
             max-width: 700px;
             margin: 0 auto 50px;
             color: #666;
@@ -375,7 +414,7 @@
         .collection-grid {
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 30px;
+            gap: 45px;
             margin-top: 30px;
         }
 
@@ -386,6 +425,43 @@
             position: relative;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
             transition: all 0.4s ease;
+            animation: slideInScale 0.6s ease-out backwards;
+        }
+
+        .collection-card:nth-child(1) {
+            animation-delay: 0.05s;
+        }
+
+        .collection-card:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .collection-card:nth-child(3) {
+            animation-delay: 0.15s;
+        }
+
+        .collection-card:nth-child(4) {
+            animation-delay: 0.2s;
+        }
+
+        .collection-card:nth-child(5) {
+            animation-delay: 0.25s;
+        }
+
+        .collection-card:nth-child(6) {
+            animation-delay: 0.3s;
+        }
+
+        .collection-card:nth-child(7) {
+            animation-delay: 0.35s;
+        }
+
+        .collection-card:nth-child(8) {
+            animation-delay: 0.4s;
+        }
+
+        .collection-card:nth-child(n+9) {
+            animation-delay: 0.45s;
         }
 
         .collection-card:hover {
@@ -401,7 +477,7 @@
         }
 
         .collection-card:hover img {
-            transform: scale(1.05);
+            transform: scale(1.01);
         }
 
         .collection-overlay {
@@ -431,29 +507,43 @@
         .cta {
             padding: 100px 60px;
             text-align: center;
-            background: linear-gradient(rgba(147, 61, 117, 0.9), rgba(218, 20, 103, 0.9)), url('https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');
+            background: linear-gradient(135deg, #933d75 0%, #da1467 100%);
+            border-color: #933d75;
+            box-shadow: 0 5px 15px rgba(147, 61, 117, 0.3);
+
+            /* background: linear-gradient(, rgba(149, 147, 148, 0.9)), url('https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');  */
+
             background-size: cover;
             background-position: center;
             color: white;
-            border-radius: 30px 30px 30px 30px;
+            border-radius: 40px 40px 40px 40px;
         }
 
         .cta h2 {
             font-size: 42px;
             margin-bottom: 20px;
+            animation: fadeInDown 0.8s ease-out;
         }
 
         .cta p {
             font-size: 18px;
-            max-width: 700px;
+            max-width: 720px;
             margin: 0 auto 40px;
             opacity: 0.9;
+            color: #d3c7c7;
+            font-family: 'Dancing Script', cursive;
+            font-style: oblique;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
         }
 
         .cta .primary-btn {
             background: white;
             color: #da1467;
             box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+            animation: fadeInDown 0.8s ease-out;
+            font-size: 18px;
+            font-family: 'Dancing Script', cursive;
+            font-style: oblique;
         }
 
         .cta .primary-btn:hover {
@@ -464,7 +554,7 @@
         .instagram-preview {
             padding: 80px 60px;
             text-align: center;
-            background: #faf9f7;
+            background: #979796;
         }
 
         .instagram-grid {
@@ -480,6 +570,27 @@
             overflow: hidden;
             position: relative;
             transition: all 0.3s ease;
+            animation: slideInScale 0.6s ease-out backwards;
+        }
+
+        .instagram-post:nth-child(1) {
+            animation-delay: 0.05s;
+        }
+
+        .instagram-post:nth-child(2) {
+            animation-delay: 0.1s;
+        }
+
+        .instagram-post:nth-child(3) {
+            animation-delay: 0.15s;
+        }
+
+        .instagram-post:nth-child(4) {
+            animation-delay: 0.2s;
+        }
+
+        .instagram-post:nth-child(5) {
+            animation-delay: 0.25s;
         }
 
         .instagram-post:hover {
@@ -555,6 +666,8 @@
             display: block;
             text-decoration: none;
             transition: color 0.3s ease;
+            font-family: 'Dancing Script', cursive;
+            font-style: oblique;
         }
 
         .footer-column a:hover {
@@ -563,7 +676,7 @@
 
         .social-icons {
             display: flex;
-            gap: 15px;
+            gap: 50px;
             margin-top: 20px;
         }
 
@@ -588,6 +701,8 @@
         .footer-bottom {
             text-align: center;
             padding-top: 30px;
+            font-family: 'Dancing Script', cursive;
+            font-style: oblique;
             border-top: 1px solid #333;
             color: #888;
             font-size: 14px;
@@ -604,6 +719,170 @@
                 opacity: 1;
                 transform: translateY(0);
             }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.8) translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        @keyframes bounceIn {
+            0% {
+                opacity: 0;
+                transform: scale(0.3);
+            }
+
+            50% {
+                opacity: 1;
+                transform: scale(1.05);
+            }
+
+            70% {
+                transform: scale(0.9);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.7;
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: -1000px 0;
+            }
+
+            100% {
+                background-position: 1000px 0;
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes textGlow {
+
+            0%,
+            100% {
+                text-shadow: 0 0 5px rgba(218, 20, 103, 0.5), 0 0 10px rgba(147, 61, 117, 0.3);
+            }
+
+            50% {
+                text-shadow: 0 0 10px rgba(218, 20, 103, 0.8), 0 0 20px rgba(147, 61, 117, 0.6);
+            }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            25% {
+                transform: translateY(-10px);
+            }
+
+            50% {
+                transform: translateY(0);
+            }
+
+            75% {
+                transform: translateY(-5px);
+            }
+        }
+
+        .section-title {
+            animation: slideUp 0.8s ease-out;
+        }
+
+        .section-subtitle {
+            animation: slideUp 0.8s ease-out 0.2s both;
         }
 
         /* RESPONSIVE DESIGN */
@@ -649,7 +928,7 @@
 
             .hero-buttons {
                 flex-direction: column;
-                gap: 15px;
+                gap: 5px;
             }
 
             .collection-grid,
@@ -693,7 +972,8 @@
 
 
         #h11 {
-            color: rgb(218, 20, 103);
+            color: #DE5D83;
+
             margin-top: 40px;
             white-space: nowrap;
         }
@@ -706,12 +986,16 @@
 
         #btn2 {
             border-radius: 80px 20px 80px 20px;
-            color: rgb(21, 18, 21);
+            color: rgb(210, 206, 210);
             margin-left: 65px;
         }
 
         #btn3 {
             border-radius: 80px 20px 80px 20px;
+            background-color: #f2e8f2;
+            font-family: 'Playfair Display', serif;
+            color: rgb(203, 6, 134);
+            font-style: oblique;
             margin-top: 30px;
         }
 
@@ -719,28 +1003,48 @@
             border-radius: 20px;
         }
 
+        #i1 {
+            transform: rotate(90deg);
+        }
+
+        #btn4 {
+            display: flex;
+            margin: 25px auto 0;
+            margin-top: 50px;
+        }
+
         /* CONTACT SECTION STYLES */
         .contact-hero {
-            padding: 80px 60px 60px;
+            padding: 18px 60px 60px;
             text-align: center;
-            background: linear-gradient(rgba(168, 161, 166, 0.9), rgba(164, 160, 161, 0.9)), url('https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');
+            height: 200px;
+
+            background: linear-gradient(135deg, #933d75 0%, #da1467 100%);
+            border-color: #933d75;
+            box-shadow: 0 5px 15px rgba(147, 61, 117, 0.3);
+            /*  background: linear-gradient(rgba(183, 16, 96, 0.9), rgba(124, 34, 131, 0.9)), url('https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');  */
             background-size: cover;
             background-position: center;
             color: white;
-            border-radius: 30px 30px 30px 30px;
+            border-radius: 0px 0px 40px 40px;
         }
 
         .contact-hero h1 {
             font-size: 48px;
             margin-bottom: 20px;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 0.8s ease-out;
         }
 
         .contact-hero p {
             font-size: 18px;
-            max-width: 700px;
-            margin: 0 auto;
+            max-width: 800px;
+            margin: -2px auto;
             opacity: 0.9;
+            color: #eae2e2;
+            font-family: 'Dancing Script', cursive;
+            font-style: oblique;
+            animation: fadeInUp 0.8s ease-out 0.2s both;
         }
 
         .contact-container {
@@ -779,6 +1083,11 @@
 
         .contact-details {
             margin-bottom: 40px;
+        }
+
+        .contact-details p {
+            font-family: 'Dancing Script', cursive;
+            font-style: oblique;
         }
 
         .contact-item {
@@ -950,6 +1259,7 @@
             padding: 50px;
             border-radius: 20px;
             color: white;
+
             box-shadow: 0 15px 30px rgba(37, 211, 102, 0.3);
         }
 
@@ -963,6 +1273,8 @@
             margin-bottom: 30px;
             opacity: 0.9;
             max-width: 700px;
+            font-family: 'Dancing Script', cursive;
+            font-style: oblique;
             margin-left: auto;
             margin-right: auto;
         }
@@ -973,11 +1285,12 @@
             justify-content: center;
             background: white;
             color: #25D366;
-            padding: 18px 40px;
-            border-radius: 30px;
+            padding: 18px 20px;
+            border-radius: 80px 10px 80px 10px;
             text-decoration: none;
+            border: 5px solid #ad0d55;
             font-weight: 600;
-            font-size: 18px;
+            font-size: 16px;
             transition: all 0.3s ease;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
             border: none;
@@ -1052,6 +1365,12 @@
                 font-size: 28px;
             }
         }
+
+        #btn4 {
+            border-radius: 80px 20px 80px 20px;
+
+            margin-top: 30px;
+        }
     </style>
 </head>
 
@@ -1069,17 +1388,13 @@
         <nav>
             <div class="nav-links">
                 <a href="#home">Home</a>
-                <a href="#sec1">About</a>
                 <a href="#collections">Collections</a>
                 <a href="#cta">Custom Gifting</a>
+                <a href="#sec1">About</a>
+                <a href="journey.html">Follow Journey</a>
                 <a href="#contact-section">Contact</a>
             </div>
-            <div class="nav-icons">
-                <a href="https://www.instagram.com/martinibynidhi" target="_blank"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fas fa-search"></i></a>
-                <a href="#"><i class="fas fa-shopping-bag"></i></a>
-            </div>
-            <button class="mobile-menu-btn"><i class="fas fa-bars"></i></button>
+
         </nav>
     </header>
 
@@ -1088,7 +1403,8 @@
         <div class="hero-content">
             <h1 id="h11">Luxury Curated Gifting</h1>
             <br>
-            <p id="p1">Thoughtfully designed hampers for life's special moments. Celebrating emotions with elegance,
+            <p id="p1">Thoughtfully designed hampers for life's special moments. <br> Celebrating emotions with
+                elegance,
                 personalization, and premium craftsmanship.</p>
             <div class="hero-buttons">
                 <button id="btn1" class="primary-btn">Explore Collections</button>
@@ -1097,16 +1413,159 @@
         </div>
     </section>
 
+
+    <!-- COLLECTIONS -->
+    <section id="collections" class="collections">
+        <h2 class="section-title">Our Collections</h2>
+        <p class="section-subtitle">Discover our carefully curated gift collections for every special occasion. </p>
+        <div class="collection-grid">
+
+            <!-- Image 1-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577568/SaveClip.App_617072736_18016214102811044_6106693166475645136_n_mj0t5j.jpg"
+                    alt="Baby Gifts">
+            </div>
+            <!-- Image 2-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577568/SaveClip.App_617106173_18016202414811044_9048638770216306426_n_zqdjri.jpg"
+                    alt="Wedding Favors">
+            </div>
+            <!-- Image 3-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577568/SaveClip.App_618224124_18016213586811044_6121114687066267964_n_civ1uw.jpg"
+                    alt="Housewarming Gifts">
+            </div>
+            <!-- Image 4-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577569/SaveClip.App_613643386_18015805331811044_4557141782432089554_n_pymimh.jpg"
+                    alt="Celebration Hampers">
+            </div>
+            <!-- Image 5-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577567/SaveClip.App_616126688_18016108325811044_2805636113415177835_n_zdtzm4.jpg"
+                    alt="Celebration Hampers">
+            </div>
+            <!-- Image 6-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577570/SaveClip.App_615935004_18016016123811044_155364358491336963_n_akv31t.jpg"
+                    alt="Celebration Hampers">
+
+            </div>
+            <!-- Image 7-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577568/SaveClip.App_615212590_18015806585811044_3149465073427929347_n_qucj32.jpg"
+                    alt="Celebration Hampers">
+
+            </div>
+            <!-- Image 8-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577570/SaveClip.App_615309000_18015806636811044_2887108712309056564_n_tsjnza.jpg"
+                    alt="Celebration Hampers">
+
+            </div>
+            <!-- Image 9-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768578700/SaveClip.App_613594259_18015664052811044_4861817035761150964_n_an8trj.jpg"
+                    alt="Celebration Hampers">
+
+            </div>
+            <!-- Image 10-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577569/SaveClip.App_616463202_18016108883811044_8981432531006336726_n_rlvhkl.jpg"
+                    alt="Celebration Hampers">
+
+            </div>
+            <!-- Image 11-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577569/SaveClip.App_607345046_18014242304811044_2889242814728296447_n_hqiotv.jpg"
+                    alt="Celebration Hampers">
+
+            </div>
+            <!-- Image 12-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768578267/SaveClip.App_615871790_18015806546811044_715024005862194504_n_ddavm5.jpg"
+                    alt="Celebration Hampers">
+
+            </div>
+
+            <!-- Image 13-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579828/SaveClip.App_613066734_18015580145811044_2264946912327460061_n_mb97r2.jpg"
+                    alt="Celebration Hampers">
+
+            </div>
+
+            <!-- Image 14-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579445/SaveClip.App_610577237_18015439778811044_4627777228758731604_n_dewy8s.jpg"
+                    alt="Celebration Hampers">
+
+            </div>
+
+            <!-- Image 15-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579447/SaveClip.App_613033966_18015546284811044_3403712089240146671_n_pnryml.jpg"
+                    alt="Celebration Hampers">
+
+            </div>
+
+            <!-- Image 16-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579446/SaveClip.App_612270882_18015545714811044_1876204964975215991_n_srwcc0.jpg"
+                    alt="Celebration Hampers">
+
+            </div>
+
+            <!-- Image 17-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577569/SaveClip.App_617475857_18016214234811044_5744671407919493347_n_kswanc.jpg"
+                    alt="Celebration Hampers">
+
+            </div>
+
+            <!-- Image 18-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579445/SaveClip.App_612057766_18015461738811044_924928806087309122_n_yiyaph.jpg"
+                    alt="Celebration Hampers">
+
+            </div>
+
+            <!-- Image 19-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577567/SaveClip.App_616320734_18016112279811044_8384857091884135083_n_kfrlp7.jpg"
+                    alt="Celebration Hampers">
+
+            </div>
+            <!-- Image 20-->
+            <div class="collection-card">
+                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577567/SaveClip.App_617386557_18016112213811044_3660899026903977454_n_l0rhra.jpg"
+                    alt="Celebration Hampers">
+
+            </div>
+        </div>
+    </section>
+
+
+    <br>
+    <!-- CUSTOM GIFT CTA -->
+    <section id="cta" class="cta">
+        <h2>Create Your Own Gift</h2><br>
+        <p>Design a luxury hamper that reflects your emotions. <br>
+            Choose from our premium selection and add personal touches to make it truly special.</p>
+        <button id="btn3" class="primary-btn">Start Custom Order</button>
+    </section>
+    <br><br><br><br><br>
+
     <!-- ABOUT PREVIEW -->
     <section id="sec1" class="about">
         <h2>About Martini by Nidhi</h2>
         <p>
             We create elegant, personalized, and premium gift hampers designed to celebrate emotions, occasions, and
-            unforgettable moments. Each gift is thoughtfully curated with attention to detail, ensuring it tells a story
+            unforgettable moments. <br> Each gift is thoughtfully curated with attention to detail, ensuring it tells a
+            story
             and creates lasting memories.
         </p>
-
-
+        <br>
         <!-- WHY CHOOSE US -->
         <section id="sec2" class="features">
             <div class="feature-card">
@@ -1132,262 +1591,13 @@
         </section>
     </section>
 
-    <!-- COLLECTIONS -->
-    <section id="collections" class="collections">
-        <h2 class="section-title">Our Collections</h2>
-        <p class="section-subtitle">Discover our carefully curated gift collections for every special occasion</p>
-        <div class="collection-grid">
-
-            <!-- Image 1-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577568/SaveClip.App_617072736_18016214102811044_6106693166475645136_n_mj0t5j.jpg"
-                    alt="Baby Gifts">
-                <div class="collection-overlay">
-                    <h3>Baby Gifts</h3>
-                    <p>Welcome little ones with love and care</p>
-                </div>
-            </div>
-            <!-- Image 2-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577568/SaveClip.App_617106173_18016202414811044_9048638770216306426_n_zqdjri.jpg"
-                    alt="Wedding Favors">
-                <div class="collection-overlay">
-                    <h3>Wedding Favors</h3>
-                    <p>Memorable tokens for your special day</p>
-                </div>
-            </div>
-              <!-- Image 3-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577568/SaveClip.App_618224124_18016213586811044_6121114687066267964_n_civ1uw.jpg"
-                    alt="Housewarming Gifts">
-                <div class="collection-overlay">
-                    <h3>Housewarming Gifts</h3>
-                    <p>Celebrate new beginnings in style</p>
-                </div>
-            </div>
-              <!-- Image 4-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577569/SaveClip.App_613643386_18015805331811044_4557141782432089554_n_pymimh.jpg"
-                    alt="Celebration Hampers">
-                <div class="collection-overlay">
-                    <h3>Celebration Hampers</h3>
-                    <p>For birthdays, anniversaries, and achievements</p>
-                </div>
-            </div>
-              <!-- Image 5-->
-            <div class="collection-card">
-
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577567/SaveClip.App_616126688_18016108325811044_2805636113415177835_n_zdtzm4.jpg"
-                    alt="Celebration Hampers">
-                <div class="collection-overlay">
-                    <h3>Celebration Hampers</h3>
-                    <p>For birthdays, anniversaries, and achievements</p>
-                </div>
-            </div>
-
-              <!-- Image 6-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577570/SaveClip.App_615935004_18016016123811044_155364358491336963_n_akv31t.jpg"
-                    alt="Celebration Hampers">
-                <div class="collection-overlay">
-                    <h3>Celebration Hampers</h3>
-                    <p>For birthdays, anniversaries, and achievements</p>
-                </div>
-            </div>
-              <!-- Image 7-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577568/SaveClip.App_615212590_18015806585811044_3149465073427929347_n_qucj32.jpg"
-                    alt="Celebration Hampers">
-                <div class="collection-overlay">
-                    <h3>Celebration Hampers</h3>
-                    <p>For birthdays, anniversaries, and achievements</p>
-                </div>
-            </div>
-              <!-- Image 8-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577570/SaveClip.App_615309000_18015806636811044_2887108712309056564_n_tsjnza.jpg"
-                    alt="Celebration Hampers">
-                <div class="collection-overlay">
-                    <h3>Celebration Hampers</h3>
-                    <p>For birthdays, anniversaries, and achievements</p>
-                </div>
-            </div>
-              <!-- Image 9-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768578700/SaveClip.App_613594259_18015664052811044_4861817035761150964_n_an8trj.jpg" 
-                alt="Celebration Hampers">
-                <div class="collection-overlay">
-                    <h3>Celebration Hampers</h3>
-                    <p>For birthdays, anniversaries, and achievements</p>
-                </div>
-            </div>
-              <!-- Image 10-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577569/SaveClip.App_616463202_18016108883811044_8981432531006336726_n_rlvhkl.jpg" 
-                alt="Celebration Hampers">
-                <div class="collection-overlay">
-                    <h3>Celebration Hampers</h3>
-                    <p>For birthdays, anniversaries, and achievements</p>
-                </div>
-            </div>
-              <!-- Image 11-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577569/SaveClip.App_607345046_18014242304811044_2889242814728296447_n_hqiotv.jpg" 
-                alt="Celebration Hampers">
-                <div class="collection-overlay">
-                    <h3>Celebration Hampers</h3>
-                    <p>For birthdays, anniversaries, and achievements</p>
-                </div>
-            </div>
-              <!-- Image 12-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768578267/SaveClip.App_615871790_18015806546811044_715024005862194504_n_ddavm5.jpg" 
-                alt="Celebration Hampers">
-                <div class="collection-overlay">
-                    <h3>Celebration Hampers</h3>
-                    <p>For birthdays, anniversaries, and achievements</p>
-                </div>
-            </div>
-
-              <!-- Image 13-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579828/SaveClip.App_613066734_18015580145811044_2264946912327460061_n_mb97r2.jpg" 
-                alt="Celebration Hampers">
-                <div class="collection-overlay">
-                    <h3>Celebration Hampers</h3>
-                    <p>For birthdays, anniversaries, and achievements</p>
-                </div>
-            </div>
-
- <!-- Image 14-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579445/SaveClip.App_610577237_18015439778811044_4627777228758731604_n_dewy8s.jpg" 
-                alt="Celebration Hampers">
-                <div class="collection-overlay">
-                    <h3>Celebration Hampers</h3>
-                    <p>For birthdays, anniversaries, and achievements</p>
-                </div>
-            </div>
-
- <!-- Image 15-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579447/SaveClip.App_613033966_18015546284811044_3403712089240146671_n_pnryml.jpg" 
-                alt="Celebration Hampers">
-                <div class="collection-overlay">
-                    <h3>Celebration Hampers</h3>
-                    <p>For birthdays, anniversaries, and achievements</p>
-                </div>
-            </div>
-
- <!-- Image 16-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579446/SaveClip.App_612270882_18015545714811044_1876204964975215991_n_srwcc0.jpg" 
-                alt="Celebration Hampers">
-                <div class="collection-overlay">
-                    <h3>Celebration Hampers</h3>
-                    <p>For birthdays, anniversaries, and achievements</p>
-                </div>
-            </div>
-
- <!-- Image 17-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577569/SaveClip.App_617475857_18016214234811044_5744671407919493347_n_kswanc.jpg" 
-                alt="Celebration Hampers">
-                <div class="collection-overlay">
-                    <h3>Celebration Hampers</h3>
-                    <p>For birthdays, anniversaries, and achievements</p>
-                </div>
-            </div>
-
- <!-- Image 18-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579445/SaveClip.App_612057766_18015461738811044_924928806087309122_n_yiyaph.jpg" 
-                alt="Celebration Hampers">
-                <div class="collection-overlay">
-                    <h3>Celebration Hampers</h3>
-                    <p>For birthdays, anniversaries, and achievements</p>
-                </div>
-            </div>
-
- <!-- Image 19-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577567/SaveClip.App_616320734_18016112279811044_8384857091884135083_n_kfrlp7.jpg" 
-                alt="Celebration Hampers">
-                <div class="collection-overlay">
-                    <h3>Celebration Hampers</h3>
-                    <p>For birthdays, anniversaries, and achievements</p>
-                </div>
-            </div>
- <!-- Image 20-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577567/SaveClip.App_617386557_18016112213811044_3660899026903977454_n_l0rhra.jpg" 
-                alt="Celebration Hampers">
-                <div class="collection-overlay">
-                    <h3>Celebration Hampers</h3>
-                    <p>For birthdays, anniversaries, and achievements</p>
-                </div>
-            </div>
 
 
-
-        </div>
-    </section>
-
-    <!-- INSTAGRAM PREVIEW -->
-    <section class="instagram-preview">
-        <h2 class="section-title">Follow Our Journey</h2>
-        <p class="section-subtitle">Discover our latest creations and behind-the-scenes moments on Instagram</p>
-        <div class="instagram-grid">
-            <div class="instagram-post">
-                <img src="https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
-                    alt="Instagram Post">
-                <div class="instagram-overlay">
-                    <i class="fab fa-instagram"></i>
-                </div>
-            </div>
-            <div class="instagram-post">
-                <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
-                    alt="Instagram Post">
-                <div class="instagram-overlay">
-                    <i class="fab fa-instagram"></i>
-                </div>
-            </div>
-            <div class="instagram-post">
-                <img src="https://images.unsplash.com/photo-1530103862676-de8c9debad1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
-                    alt="Instagram Post">
-                <div class="instagram-overlay">
-                    <i class="fab fa-instagram"></i>
-                </div>
-            </div>
-            <div class="instagram-post">
-                <img src="https://images.unsplash.com/photo-1544717305-99670f9c28f5?ixlib=rb-4.0.3&auto=format&fit=crop&w-1470&q=80"
-                    alt="Instagram Post">
-                <div class="instagram-overlay">
-                    <i class="fab fa-instagram"></i>
-                </div>
-            </div>
-            <div class="instagram-post">
-                <img src="https://images.unsplash.com/photo-1594736797933-d6301e9b5625?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
-                    alt="Instagram Post">
-                <div class="instagram-overlay">
-                    <i class="fab fa-instagram"></i>
-                </div>
-            </div>
-        </div>
-    </section>
-    <br><br><br>
-    <!-- CUSTOM GIFT CTA -->
-    <section id="cta" class="cta">
-        <h2>Create Your Own Gift</h2>
-        <p>Design a luxury hamper that reflects your emotions. Choose from our premium selection and add personal
-            touches to make it truly special.</p>
-        <button id="btn3" class="primary-btn">Start Custom Order</button>
-    </section>
-    <br><br><br><br><br>
     <!-- CONTACT SECTION -->
     <section class="contact-hero" id="contact-section">
-        <h1>Get In Touch With Us</h1>
-        <p>We'd love to hear from you. Reach out to us for custom gifting inquiries, collaborations, or any questions
+        <h1 id="h5">Get In Touch With Us</h1>
+        <p>We'd love to hear from you . <br> Reach out to us for custom gifting inquiries, collaborations, or any
+            questions
             you may have.</p>
     </section>
 
@@ -1403,13 +1613,13 @@
                     </div>
                     <div class="contact-text">
                         <h3>Our Location</h3>
-                        <p>New Delhi, India<br>We deliver across India and internationally</p>
+                        <p>Mumbai, India<br>We deliver across India and internationally</p>
                     </div>
                 </div>
 
                 <div class="contact-item">
                     <div class="contact-icon">
-                        <i class="fas fa-phone-alt"></i>
+                        <i id="i1" class="fas fa-phone-alt"></i>
                     </div>
                     <div class="contact-text">
                         <h3>Phone Number</h3>
@@ -1451,14 +1661,8 @@
                         <i class="fab fa-facebook-f"></i>
                         <span>Facebook</span>
                     </a>
-                    <a href="https://www.pinterest.com" target="_blank" class="social-icon">
-                        <i class="fab fa-pinterest-p"></i>
-                        <span>Pinterest</span>
-                    </a>
-                    <a href="https://www.twitter.com" target="_blank" class="social-icon">
-                        <i class="fab fa-twitter"></i>
-                        <span>Twitter</span>
-                    </a>
+
+
                     <a href="https://www.linkedin.com" target="_blank" class="social-icon">
                         <i class="fab fa-linkedin-in"></i>
                         <span>LinkedIn</span>
@@ -1474,7 +1678,7 @@
         <!-- CONTACT FORM -->
         <div class="contact-form">
             <h2>Send Us a Message</h2>
-            <form id="contactForm">
+            <form id="contactForm" class="contact_form">
                 <div class="form-group">
                     <label for="name">Full Name</label>
                     <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
@@ -1501,7 +1705,7 @@
                         placeholder="Tell us about your gifting needs or inquiry..." required></textarea>
                 </div>
 
-                <button type="submit" class="primary-btn">Send Message</button>
+                <button id="btn4" type="submit" class="primary-btn">Send Message</button>
             </form>
         </div>
     </div>
@@ -1523,10 +1727,12 @@
     <div class="map-section">
         <h2>Our Location</h2>
         <div class="map-container">
+
             <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3502.3662581669285!2d77.20931681508212!3d28.62824498242303!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd5b347eb62d%3A0x52c2b7494e204dce!2sNew%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1649421322343!5m2!1sen!2sin"
-                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d71716.18843042101!2d72.82789555771654!3d19.146317504018135!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3be7c6306644edc1%3A0x5da4ed8f8d648c69!2sMumbai%2C%20Maharashtra!5e0!3m2!1sen!2sin!4v1768672320423!5m2!1sen!2sin"
+                width="1080" height="500" style="border:0;" allowfullscreen="" loading="lazy"
                 referrerpolicy="no-referrer-when-downgrade"></iframe>
+
         </div>
     </div>
 
@@ -1564,7 +1770,7 @@
             </div>
             <div class="footer-column">
                 <h3>Contact Us</h3>
-                <p><i class="fas fa-map-marker-alt"></i> New Delhi, India</p>
+                <p><i class="fas fa-map-marker-alt"></i> Mumbai, India</p>
                 <p><i class="fas fa-envelope"></i> hello@martinibynidhi.com</p>
                 <p><i class="fas fa-phone"></i> +91 98765 43210</p>
             </div>
@@ -1575,6 +1781,8 @@
     </footer>
 
     <script>
+
+
         // Header scroll effect
         window.addEventListener('scroll', function () {
             const header = document.getElementById('main-header');
@@ -1618,23 +1826,32 @@
                     });
                 }
 
-                // If it's the "Start Custom Order" button, scroll to CTA
+                // If it's the "Start Custom Order" button, navigate to custom_gift.html
                 if (this.textContent.includes('Start Custom Order')) {
-                    document.querySelector('.cta').scrollIntoView({
-                        behavior: 'smooth'
-                    });
+                    window.location.href = 'custom_gift.html';
                 }
+            });
+
+            // Hover animation for buttons
+            button.addEventListener('mouseenter', function () {
+                this.style.boxShadow = '0 8px 25px rgba(218, 20, 103, 0.5)';
+            });
+
+            button.addEventListener('mouseleave', function () {
+                this.style.boxShadow = '';
             });
         });
 
         // Collection card hover effect
         document.querySelectorAll('.collection-card').forEach(card => {
             card.addEventListener('mouseenter', function () {
-                this.style.transform = 'translateY(-10px)';
+                this.style.transform = 'translateY(-15px) scale(1.08)';
+                this.style.boxShadow = '0 20px 40px rgba(0, 0, 0, 0.2)';
             });
 
             card.addEventListener('mouseleave', function () {
-                this.style.transform = 'translateY(0)';
+                this.style.transform = 'translateY(0) scale(1)';
+                this.style.boxShadow = '0 5px 15px rgba(0, 0, 0, 0.1)';
             });
         });
 
@@ -1657,8 +1874,21 @@
         document.querySelectorAll('.feature-card').forEach(card => {
             card.style.opacity = '0';
             card.style.transform = 'translateY(20px)';
-            card.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            card.style.transition = 'opacity 0.5s ease 2s, transform 0.5s ease 2s';
             observer.observe(card);
+        });
+
+        // Animate collection cards on scroll
+        const collectionCards = document.querySelectorAll('.collection-card');
+        const instagramPosts = document.querySelectorAll('.instagram-post');
+
+        collectionCards.forEach(card => observer.observe(card));
+        instagramPosts.forEach(post => observer.observe(post));
+
+        // Add stagger animation to contact items
+        const contactItems = document.querySelectorAll('.contact-item');
+        contactItems.forEach((item, index) => {
+            item.style.animation = `slideUp 0.6s ease-out ${index * 0.1}s both`;
         });
 
         // Mobile menu toggle (simple version)
@@ -1672,6 +1902,16 @@
 
         // Instagram post interaction
         document.querySelectorAll('.instagram-post').forEach(post => {
+            post.addEventListener('mouseenter', function () {
+                this.style.transform = 'scale(1.12) rotate(2deg)';
+                this.style.boxShadow = '0 15px 35px rgba(0, 0, 0, 0.3)';
+            });
+
+            post.addEventListener('mouseleave', function () {
+                this.style.transform = 'scale(1) rotate(0)';
+                this.style.boxShadow = '0 0 0 transparent';
+            });
+
             post.addEventListener('click', function () {
                 window.open('https://www.instagram.com/martinibynidhi', '_blank');
             });
@@ -1691,7 +1931,38 @@
 
                 contactForm.reset();
             });
+
+            // Add input focus animations
+            const formInputs = contactForm.querySelectorAll('.form-control');
+            formInputs.forEach(input => {
+                input.addEventListener('focus', function () {
+                    this.parentElement.style.animation = 'slideUp 0.3s ease-out';
+                    this.style.transform = 'scale(1.02)';
+                });
+
+                input.addEventListener('blur', function () {
+                    this.style.transform = 'scale(1)';
+                });
+            });
         }
+
+        // Animate social icons on hover
+        document.querySelectorAll('.social-icon, .social-icons a').forEach(icon => {
+            icon.addEventListener('mouseenter', function () {
+                this.style.animation = 'bounce 0.6s ease-in-out';
+            });
+        });
+
+        // Add scroll triggered animations for sections
+        window.addEventListener('scroll', function () {
+            const scrollPosition = window.scrollY;
+
+            // Parallax effect for hero
+            const hero = document.querySelector('.hero');
+            if (hero && scrollPosition < window.innerHeight) {
+                hero.style.backgroundPosition = `center ${scrollPosition * 0.5}px`;
+            }
+        });
     </script>
 
 </body>
