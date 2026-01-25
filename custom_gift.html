@@ -94,11 +94,33 @@
 
         .logo-text {
             font-family: 'Playfair Display', serif;
-            font-size: 24px;
+            max-width: 500px;
+            font-style: oblique;
+            font-size: 35px;
             font-weight: 700;
             color: #933d75;
             letter-spacing: 0.5px;
             white-space: nowrap;
+
+            /* 1. Define the colors */
+            background: linear-gradient(to right, #b10b7a, #a9137c, #dad5d8, #ffffff, #b40780, #c013a9, #af038d);
+            background-size: 200% auto;
+
+            /* 2. Clip background to text */
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            /* 3. Make text transparent to show background */
+            -webkit-text-fill-color: transparent;
+
+            /* 4. Animate the gradient */
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
         }
 
         nav {
@@ -111,7 +133,7 @@
             text-decoration: none;
             color: #555;
             font-weight: 500;
-            font-size: 16px;
+            font-size: 23px;
             transition: all 0.3s ease;
             position: relative;
             padding: 5px 0;

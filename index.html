@@ -14,12 +14,14 @@
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+
         }
 
         body {
             font-family: 'Poppins', sans-serif;
-            
+
             color: #2c2c2c;
+            background-color: #e9e7e3;
             line-height: 1.7;
             padding-top: 90px;
             overflow-x: hidden;
@@ -41,8 +43,8 @@
             justify-content: space-between;
             align-items: center;
             padding: 15px 60px;
-            background: rgba(255, 255, 255, 0.98);
-            border-bottom: 1px solid rgba(218, 20, 103, 0.1);
+            background: rgba(210, 175, 199, 0.98);
+            border-bottom: 1px solid rgba(222, 52, 188, 0.1);
             position: fixed;
             top: 0;
             left: 0;
@@ -55,17 +57,10 @@
 
         header.scrolled {
             padding: 10px 60px;
-            background: rgba(255, 255, 255, 0.98);
+            background: rgba(206, 164, 192, 0.98);
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
         }
 
-        #p1 {
-            color: rgb(200, 196, 197);
-            font-size: 18px;
-            font-family: 'Dancing Script', cursive;
-            font-style: oblique;
-            font-style: italic;
-        }
 
         .logo {
             display: flex;
@@ -75,11 +70,11 @@
         }
 
         .logo-image {
-            height: 60px;
-            width: 60px;
+            height: 80px;
+            width: 80px;
             border-radius: 80%;
             padding: 2px;
-            background: linear-gradient(135deg, #c642b4 100%);
+            background: rgba(206, 164, 192, 0.98);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -88,25 +83,48 @@
         }
 
         .logo img {
-            height: 50px;
-            width: 50px;
-            border-radius: 50%;
+            height: 70px;
+            width: 70px;
+            border-radius: 80%;
             object-fit: cover;
             filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
             transition: all 0.3s ease;
         }
 
         .logo:hover img {
-            transform: rotate(5deg) scale(1.05);
+            transform:  scale(1.05);
+            box-shadow: #1a1a1a;
         }
 
         .logo-text {
             font-family: 'Playfair Display', serif;
-            font-size: 24px;
+            max-width: 500px;
+            font-style: oblique;
+            font-size: 35px;
             font-weight: 700;
             color: #933d75;
             letter-spacing: 0.5px;
             white-space: nowrap;
+
+            /* 1. Define the colors */
+            background: linear-gradient(to right, #b10b7a, #a9137c, #dad5d8, #ffffff, #b40780, #c013a9, #af038d);
+            background-size: 200% auto;
+
+            /* 2. Clip background to text */
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            /* 3. Make text transparent to show background */
+            -webkit-text-fill-color: transparent;
+
+            /* 4. Animate the gradient */
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
         }
 
         nav {
@@ -119,7 +137,7 @@
             text-decoration: none;
             color: #555;
             font-weight: 500;
-            font-size: 16px;
+            font-size: 23px;
             transition: all 0.3s ease;
             position: relative;
             padding: 5px 0;
@@ -167,47 +185,110 @@
         .hero {
             position: relative;
             padding: 100px 60px;
-            height: 85vh;
-            min-height: 600px;
-
+            height: 95vh;
+            min-height: 900px;
+            align-items: center;
             display: flex;
             flex-direction: column;
             justify-content: center;
-            align-items: flex-end;
-            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://img.freepik.com/free-photo/top-view-pink-gift-box-with-copy-space_23-2148465476.jpg?semt=ais_hybrid&w=1480&q=80');
-            background-repeat: no-repeat;
-            background-size: cover;
-            background-position: center;
-            background-attachment: fixed;
             color: white;
+            overflow: hidden;
+        }
+
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(rgba(197, 149, 149, 0.5), rgba(0, 0, 0, 0.5));
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .hero video {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+
+            object-fit: cover;
+            z-index: 1;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgb(187, 14, 138);
+            opacity: 0.3;
+            z-index: 2;
+            pointer-events: none;
         }
 
         .hero-content {
-            max-width: 700px;
-            animation: fadeInUp 1s ease-out;
-            margin-top: -20px;
+            max-width: 1200px;
+            margin-top: 20px;
+            margin-left: 30px;
             margin-right: 50px;
-            text-align: right;
+            text-align: center;
+            position: relative;
+
+            z-index: 3;
         }
 
+        #p1 {
+            color: rgb(200, 196, 197);
+            font-size: 25px;
+            font-family: 'Dancing Script', cursive;
+            animation: fadeInLeft 2s ease-out;
+
+            font-style: oblique;
+            font-style: italic;
+        }
+
+        #p4 {
+            color: rgb(200, 196, 197);
+            font-size: 25px;
+            font-family: 'Dancing Script', cursive;
+            font-style: oblique;
+            font-style: italic;
+            animation: fadeInRight 2s ease-out;
+
+        }
+
+
+
         .hero h1 {
-            font-size: 52px;
-            margin-bottom: 20px;
+            font-size: 95px;
+            margin-top: 10px;
             line-height: 1.2;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            animation: fadeInDown 2s ease-out;
         }
 
         .hero p {
             font-size: 18px;
             margin-bottom: 35px;
             font-weight: 300;
+            font-family: Dancing Script, cursive;
+            font-style: oblique;
             opacity: 0.9;
+            animation: fadeInUp 2s ease-out;
         }
 
         .hero-buttons {
             display: flex;
             gap: 20px;
-            align-items: center;
+            margin-left: 160px;
+            animation: fadeInUp 2s ease-out;
+
+
         }
 
         /* BUTTONS */
@@ -215,18 +296,19 @@
             background-color: #800020;
             background: linear-gradient(135deg, #da1467 0%, #933d75 100%, #da1467 0%);
             color: white;
-            font-size: 16px;
             font-family: 'Playfair Display', serif;
             padding: 16px 36px;
             border: none;
             cursor: pointer;
-            font-size: 16px;
+            font-size: 22px;
             font-style: italic;
             font-weight: 600;
             border-radius: 30px;
             transition: all 0.3s ease;
             box-shadow: 0 4px 15px rgba(218, 20, 103, 0.3);
             letter-spacing: 0.5px;
+            margin-left: 400px;
+            animation: fadeInLeft 1s ease-out;
         }
 
         .primary-btn:hover {
@@ -236,7 +318,7 @@
 
         .secondary-btn {
             background: transparent;
-            border: 2px solid rgba(233, 9, 102, 0.91);
+            border: 3px solid rgba(233, 9, 102, 0.91);
             padding: 14px 34px;
             font-style: italic;
             font-weight: 600;
@@ -244,9 +326,10 @@
             cursor: pointer;
             border-radius: 30px;
             transition: all 0.3s ease;
-            font-size: 16px;
+            font-size: 22px;
             font-family: 'Playfair Display', serif;
             font-style: oblique;
+
         }
 
         .secondary-btn:hover {
@@ -254,15 +337,17 @@
             transform: translateY(-3px) scale(1.05);
         }
 
-        /* ABOUT SECTION */
+        /* ABOUT SECTION  */
         .about {
             padding: 100px 60px;
             text-align: center;
             background: #faf9f7;
         }
 
+
+
         .about h2 {
-            font-size: 42px;
+            font-size: 65px;
             margin-bottom: 25px;
             color: #933d75;
             position: relative;
@@ -275,17 +360,17 @@
             position: absolute;
             width: 80px;
             height: 3px;
-            background: #da1467;
+            background: #e6e3e4;
             bottom: -10px;
             left: 50%;
             transform: translateX(-50%);
         }
 
         .about p {
-            font-size: 18px;
+            font-size: 25px;
             font-family: 'Dancing Script', cursive;
             font-style: oblique;
-            max-width: 1500px;
+            max-width: 1800px;
             margin: 0 auto 40px;
             color: #666;
             line-height: 1.8;
@@ -362,7 +447,7 @@
         }
 
         .feature-card h3 {
-            font-size: 20px;
+            font-size: 30px;
             margin-bottom: 15px;
             color: #333;
             position: relative;
@@ -384,7 +469,8 @@
         }
 
         .section-title {
-            font-size: 42px;
+            font-size: 65px;
+            margin-top: 0px;
             margin-bottom: 25px;
             color: #933d75;
             position: relative;
@@ -403,29 +489,94 @@
         }
 
         .section-subtitle {
-            font-size: 18px;
+            font-size: 25px;
             font-family: 'Dancing Script', cursive;
             font-style: oblique;
-            max-width: 700px;
+            max-width: 900px;
+
             margin: 0 auto 50px;
             color: #666;
         }
 
         .collection-grid {
-            display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 45px;
+            display: flex;
+            flex-direction: column;
+            gap: 60px;
             margin-top: 30px;
+            width: 100%;
+        }
+
+        .collection-row {
+            display: flex;
+            gap: 45px;
+            width: 100%;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .collection-row::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 60px;
+            background: linear-gradient(to right, rgba(255, 255, 255, 0.8), transparent);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .collection-row::after {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 0;
+            bottom: 0;
+            width: 60px;
+            background: linear-gradient(to left, rgba(255, 255, 255, 0.8), transparent);
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        .collection-cards-wrapper {
+            display: flex;
+            gap: 45px;
+            width: fit-content;
+        }
+
+        /* First row - Left to Right */
+        .collection-row:nth-child(1) .collection-cards-wrapper {
+            animation: floatLoopLeftToRight 20s linear infinite;
+        }
+
+        /* Second row - Right to Left */
+        .collection-row:nth-child(2) .collection-cards-wrapper {
+            animation: floatLoopLeftToRight 20s linear infinite reverse;
+        }
+
+        @keyframes floatLoopLeftToRight {
+            0% {
+                transform: translateX(0);
+            }
+
+            100% {
+                transform: translateX(calc(-50% - 22.5px));
+            }
+        }
+
+        .collection-cards-wrapper:hover {
+            animation-play-state: paused;
         }
 
         .collection-card {
             height: 300px;
+            width: 500px;
+            min-width: 500px;
             border-radius: 15px;
             overflow: hidden;
             position: relative;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
             transition: all 0.4s ease;
-            animation: slideInScale 0.6s ease-out backwards;
         }
 
         .collection-card:nth-child(1) {
@@ -506,42 +657,55 @@
         /* CTA SECTION */
         .cta {
             padding: 100px 60px;
-            text-align: center;
-            background: linear-gradient(135deg, #933d75 0%, #da1467 100%);
+            height: 1000px;
+            background-image: url('https://img.freepik.com/free-photo/top-view-pink-g%E2%80%A6ace_23-2148465476.jpg?semt=ais_hybrid&w=1480&q=80');
+            background-size: 2400px 1000px;
+            background-repeat: no-repeat;
+            background-position: center;
+            align-items: center;
             border-color: #933d75;
             box-shadow: 0 5px 15px rgba(147, 61, 117, 0.3);
-
-            /* background: linear-gradient(, rgba(149, 147, 148, 0.9)), url('https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80');  */
-
-            background-size: cover;
-            background-position: center;
-            color: white;
-            border-radius: 40px 40px 40px 40px;
+            color: #933d75;
+            border-radius: 80px;
         }
 
         .cta h2 {
-            font-size: 42px;
-            margin-bottom: 20px;
+            font-size: 80px;
+            margin-top: 200px;
+            align-items: center;
+            margin-left: 1100px;
+            color: #8b336c;
+
             animation: fadeInDown 0.8s ease-out;
+
         }
 
         .cta p {
-            font-size: 18px;
-            max-width: 720px;
-            margin: 0 auto 40px;
+            font-size: 25px;
+            max-width: 1000px;
+            margin-left: 1000px;
             opacity: 0.9;
-            color: #d3c7c7;
+            color: #4a484a;
             font-family: 'Dancing Script', cursive;
             font-style: oblique;
+            align-items: left;
             animation: fadeInUp 0.8s ease-out 0.2s both;
+        }
+
+        #p2 {
+            margin-left: 1200px;
         }
 
         .cta .primary-btn {
             background: white;
             color: #da1467;
-            box-shadow: 0 4px 15px rgba(255, 255, 255, 0.3);
+            width: 350px;
+            height: 80px;
+            box-shadow: 0 4px 15px rgba(232, 8, 191, 0.3);
             animation: fadeInDown 0.8s ease-out;
-            font-size: 18px;
+            font-size: 25px;
+            margin-left: 1300px;
+            margin-top: 250px;
             font-family: 'Dancing Script', cursive;
             font-style: oblique;
         }
@@ -630,8 +794,8 @@
         /* FOOTER */
         footer {
             padding: 60px 60px 30px;
-            background: #1a1a1a;
-            color: #ddd;
+            background: rgba(210, 175, 199, 0.98);
+            color: #555;
         }
 
         .footer-content {
@@ -642,9 +806,9 @@
         }
 
         .footer-column h3 {
-            font-size: 20px;
+            font-size: 30px;
             margin-bottom: 25px;
-            color: white;
+            color: #555;
             position: relative;
             padding-bottom: 10px;
         }
@@ -652,18 +816,20 @@
         .footer-column h3::after {
             content: '';
             position: absolute;
-            width: 40px;
-            height: 2px;
-            background: #da1467;
+            width: 80px;
+            height: 3px;
+            background: #555;
             bottom: 0;
-            left: 0;
+            left: 8%;
+            margin: 0 auto;
         }
 
         .footer-column p,
         .footer-column a {
-            color: #aaa;
+            color: #555;
             margin-bottom: 12px;
             display: block;
+            font-size:20px;
             text-decoration: none;
             transition: color 0.3s ease;
             font-family: 'Dancing Script', cursive;
@@ -671,7 +837,7 @@
         }
 
         .footer-column a:hover {
-            color: #da1467;
+            color: #e10b64;
         }
 
         .social-icons {
@@ -887,8 +1053,11 @@
 
         /* RESPONSIVE DESIGN */
         @media (max-width: 1200px) {
+            .collection-card {
+                width: 400px;
+                min-width: 400px;
+            }
 
-            .collection-grid,
             .instagram-grid {
                 grid-template-columns: repeat(2, 1fr);
             }
@@ -931,7 +1100,20 @@
                 gap: 5px;
             }
 
-            .collection-grid,
+            .collection-grid {
+                gap: 40px;
+            }
+
+            .collection-row {
+                overflow-x: auto;
+            }
+
+            .collection-card {
+                width: 300px;
+                min-width: 300px;
+                height: 250px;
+            }
+
             .features,
             .instagram-grid,
             .footer-content {
@@ -972,7 +1154,7 @@
 
 
         #h11 {
-            color: #DE5D83;
+            color: #f2f3ef;
 
             margin-top: 40px;
             white-space: nowrap;
@@ -1017,12 +1199,10 @@
         .contact-hero {
             padding: 18px 60px 60px;
             text-align: center;
-            height: 200px;
-
+            height: 270px;
             background: linear-gradient(135deg, #933d75 0%, #da1467 100%);
             border-color: #933d75;
             box-shadow: 0 5px 15px rgba(147, 61, 117, 0.3);
-            /*  background: linear-gradient(rgba(183, 16, 96, 0.9), rgba(124, 34, 131, 0.9)), url('https://images.unsplash.com/photo-1513475382585-d06e58bcb0e0?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80');  */
             background-size: cover;
             background-position: center;
             color: white;
@@ -1030,18 +1210,18 @@
         }
 
         .contact-hero h1 {
-            font-size: 48px;
+            font-size: 65px;
             margin-bottom: 20px;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
             animation: fadeInDown 0.8s ease-out;
         }
 
         .contact-hero p {
-            font-size: 18px;
-            max-width: 800px;
+            font-size: 25px;
+            max-width: 1200px;
             margin: -2px auto;
             opacity: 0.9;
-            color: #eae2e2;
+            color: #f1f0f0;
             font-family: 'Dancing Script', cursive;
             font-style: oblique;
             animation: fadeInUp 0.8s ease-out 0.2s both;
@@ -1067,6 +1247,7 @@
             color: #933d75;
             margin-bottom: 30px;
             font-size: 32px;
+            text-align: center;
             position: relative;
             padding-bottom: 15px;
         }
@@ -1074,11 +1255,13 @@
         .contact-info h2::after {
             content: '';
             position: absolute;
-            width: 60px;
-            height: 3px;
+            width: 160px;
+            height: 4px;
             background: #da1467;
+            align-items: center;
             bottom: 0;
-            left: 0;
+            left: 50%;
+            transform: translateX(-50%);
         }
 
         .contact-details {
@@ -1193,6 +1376,7 @@
         .contact-form {
             background: white;
             padding: 40px;
+           
             border-radius: 20px;
             box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
         }
@@ -1201,6 +1385,7 @@
             color: #933d75;
             margin-bottom: 30px;
             font-size: 32px;
+             text-align: center;
             position: relative;
             padding-bottom: 15px;
         }
@@ -1208,11 +1393,12 @@
         .contact-form h2::after {
             content: '';
             position: absolute;
-            width: 60px;
-            height: 3px;
+            width: 160px;
+            height: 4px;
+            align-items: center;
             background: #da1467;
             bottom: 0;
-            left: 0;
+            left: 30%;
         }
 
         .form-group {
@@ -1221,6 +1407,8 @@
 
         .form-group label {
             display: block;
+            font-family: 'Dancing Script', cursive;
+            font-style: oblique;
             margin-bottom: 8px;
             color: #555;
             font-weight: 500;
@@ -1231,7 +1419,8 @@
             padding: 15px;
             border: 1px solid #ddd;
             border-radius: 10px;
-            font-family: 'Montserrat', sans-serif;
+            font-family: Poppins, sans-serif;
+            font-style: oblique;
             font-size: 16px;
             transition: all 0.3s ease;
         }
@@ -1252,31 +1441,62 @@
             margin: 60px auto;
             padding: 0 60px;
             max-width: 1200px;
+
         }
 
         .whatsapp-container {
-            background: linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+          /*  background-image: url('https://img.freepik.com/premium-photo/3d-rendering-bunch-whatsapp-square-badges-top-view_284880-276.jpg?w=1060');  */
+           
+           background:linear-gradient(rgb(5, 232, 5),rgb(124, 173, 125),rgb(7, 241, 7));
+            background-size: 1200px 400px;
+            background-position: center;
+            background-repeat: no-repeat;
+
             padding: 50px;
             border-radius: 20px;
-            color: white;
-
-            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.3);
+            color: rgb(105, 4, 88);
+            position: relative;
+            
         }
+        .whatsapp-container:hover{
+          transform: translateY(-5px);
+            box-shadow: 5px 10px 25px rgba(0, 0, 0, 0.3);
+           
+        }
+
+        .whatsapp-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgb(240, 234, 234);
+            opacity: 0.6;
+            border-radius: 20px;
+            z-index: 1;
+        }
+
+
+
 
         .whatsapp-container h2 {
             font-size: 36px;
             margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
         }
 
         .whatsapp-container p {
             font-size: 18px;
             margin-bottom: 30px;
-            opacity: 0.9;
             max-width: 700px;
             font-family: 'Dancing Script', cursive;
             font-style: oblique;
             margin-left: auto;
             margin-right: auto;
+            position: relative;
+            z-index: 2;
         }
 
         .whatsapp-btn {
@@ -1287,6 +1507,8 @@
             color: #25D366;
             padding: 18px 20px;
             border-radius: 80px 10px 80px 10px;
+            position: relative;
+            z-index: 2;
             text-decoration: none;
             border: 5px solid #ad0d55;
             font-weight: 600;
@@ -1299,7 +1521,7 @@
 
         .whatsapp-btn:hover {
             transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            box-shadow: 5px 10px 25px rgba(0, 0, 0, 0.3);
             background: #f8f8f8;
         }
 
@@ -1371,6 +1593,37 @@
 
             margin-top: 30px;
         }
+
+        #div23 {
+            padding: 18px 60px 60px;
+            text-align: center;
+            height: 250px;
+            width: 100%;
+            margin-top: 0px;
+            background: linear-gradient(135deg, #933d75 0%, #da1467 100%);
+            border-color: #933d75;
+            box-shadow: 0 5px 15px rgba(147, 61, 117, 0.3);
+            background-size: cover;
+            background-position: center;
+            color: rgb(249, 245, 245);
+            border-radius: 0px 0px 40px 40px;
+        }
+
+        .about23 h2 {
+            color: white;
+        }
+
+        .about23 p {
+            color: #f0e8e8;
+            font-size: 25px;
+        }
+
+        .features p{
+            font-family: Dancing Script, cursive;
+            font-style: oblique;
+            font-size: 20px;
+
+        }   
     </style>
 </head>
 
@@ -1383,7 +1636,7 @@
                 <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768556100/martini-by-nidhi_hq45kz.jpg"
                     alt="Martini by Nidhi Logo">
             </div>
-            <span class="logo-text">Martini by Nidhi</span>
+            <span class="logo-text">Martinibynidhi</span>
         </div>
         <nav>
             <div class="nav-links">
@@ -1400,19 +1653,30 @@
 
     <!-- HERO SECTION -->
     <section id="home" class="hero">
+
+        <video autoplay muted loop playsinline>
+            <source
+                src="https://res.cloudinary.com/dq0yotsnk/video/upload/v1769147960/WhatsApp_Video_2026-01-23_at_10.49.25_AM_acplvm.mp4"
+                type="video/mp4">
+            Your browser does not support the video tag.
+        </video>
+        <div class="hero-overlay"></div>
         <div class="hero-content">
             <h1 id="h11">Luxury Curated Gifting</h1>
-            <br>
+            <br><br>
             <p id="p1">Thoughtfully designed hampers for life's special moments. <br> Celebrating emotions with
-                elegance,
-                personalization, and premium craftsmanship.</p>
+                elegance, personalization, and premium craftsmanship.</p>
+            <br>
             <div class="hero-buttons">
-                <button id="btn1" class="primary-btn">Explore Collections</button>
-                <button id="btn2" class="secondary-btn">Create Custom Gift</button>
+                <button id="btn1" class="primary-btn" onclick="window.location.href='collection.html'">Explore
+                    Collections</button>
+                <button id="btn2"  class="secondary-btn" onclick="window.location.href='#cta'">Create Custom Gift</button>
             </div>
         </div>
-    </section>
 
+
+
+    </section>
 
     <!-- COLLECTIONS -->
     <section id="collections" class="collections">
@@ -1420,175 +1684,192 @@
         <p class="section-subtitle">Discover our carefully curated gift collections for every special occasion. </p>
         <div class="collection-grid">
 
-            <!-- Image 1-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577568/SaveClip.App_617072736_18016214102811044_6106693166475645136_n_mj0t5j.jpg"
-                    alt="Baby Gifts">
-            </div>
-            <!-- Image 2-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577568/SaveClip.App_617106173_18016202414811044_9048638770216306426_n_zqdjri.jpg"
-                    alt="Wedding Favors">
-            </div>
-            <!-- Image 3-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577568/SaveClip.App_618224124_18016213586811044_6121114687066267964_n_civ1uw.jpg"
-                    alt="Housewarming Gifts">
-            </div>
-            <!-- Image 4-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577569/SaveClip.App_613643386_18015805331811044_4557141782432089554_n_pymimh.jpg"
-                    alt="Celebration Hampers">
-            </div>
-            <!-- Image 5-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577567/SaveClip.App_616126688_18016108325811044_2805636113415177835_n_zdtzm4.jpg"
-                    alt="Celebration Hampers">
-            </div>
-            <!-- Image 6-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577570/SaveClip.App_615935004_18016016123811044_155364358491336963_n_akv31t.jpg"
-                    alt="Celebration Hampers">
+            <!-- FIRST ROW - Left to Right -->
+            <div class="collection-row">
+                <div class="collection-cards-wrapper">
 
-            </div>
-            <!-- Image 7-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577568/SaveClip.App_615212590_18015806585811044_3149465073427929347_n_qucj32.jpg"
-                    alt="Celebration Hampers">
+                    <!-- Row 1: Image 1-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577568/SaveClip.App_617072736_18016214102811044_6106693166475645136_n_mj0t5j.jpg"
+                            alt="Baby Gifts">
+                    </div>
+                    <!-- Row 1: Image 2-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577568/SaveClip.App_617106173_18016202414811044_9048638770216306426_n_zqdjri.jpg"
+                            alt="Wedding Favors">
+                    </div>
+                    <!-- Row 1: Image 3-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577568/SaveClip.App_618224124_18016213586811044_6121114687066267964_n_civ1uw.jpg"
+                            alt="Housewarming Gifts">
+                    </div>
+                    <!-- Row 1: Image 4-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577569/SaveClip.App_613643386_18015805331811044_4557141782432089554_n_pymimh.jpg"
+                            alt="Celebration Hampers">
+                    </div>
+                    <!-- Row 1: Image 5-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577567/SaveClip.App_616126688_18016108325811044_2805636113415177835_n_zdtzm4.jpg"
+                            alt="Celebration Hampers">
+                    </div>
+                    <!-- Row 1: Image 6-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577570/SaveClip.App_615935004_18016016123811044_155364358491336963_n_akv31t.jpg"
+                            alt="Celebration Hampers">
+                    </div>
+                    <!-- Row 1: Image 7-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577568/SaveClip.App_615212590_18015806585811044_3149465073427929347_n_qucj32.jpg"
+                            alt="Celebration Hampers">
+                    </div>
+                    <!-- Row 1: Image 8-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577570/SaveClip.App_615309000_18015806636811044_2887108712309056564_n_tsjnza.jpg"
+                            alt="Celebration Hampers">
+                    </div>
+                    <!-- Row 1: Image 9-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768578700/SaveClip.App_613594259_18015664052811044_4861817035761150964_n_an8trj.jpg"
+                            alt="Celebration Hampers">
+                    </div>
+                    <!-- Row 1: Image 10-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577569/SaveClip.App_616463202_18016108883811044_8981432531006336726_n_rlvhkl.jpg"
+                            alt="Celebration Hampers">
+                    </div>
 
-            </div>
-            <!-- Image 8-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577570/SaveClip.App_615309000_18015806636811044_2887108712309056564_n_tsjnza.jpg"
-                    alt="Celebration Hampers">
-
-            </div>
-            <!-- Image 9-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768578700/SaveClip.App_613594259_18015664052811044_4861817035761150964_n_an8trj.jpg"
-                    alt="Celebration Hampers">
-
-            </div>
-            <!-- Image 10-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577569/SaveClip.App_616463202_18016108883811044_8981432531006336726_n_rlvhkl.jpg"
-                    alt="Celebration Hampers">
-
-            </div>
-            <!-- Image 11-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577569/SaveClip.App_607345046_18014242304811044_2889242814728296447_n_hqiotv.jpg"
-                    alt="Celebration Hampers">
-
-            </div>
-            <!-- Image 12-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768578267/SaveClip.App_615871790_18015806546811044_715024005862194504_n_ddavm5.jpg"
-                    alt="Celebration Hampers">
-
-            </div>
-
-            <!-- Image 13-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579828/SaveClip.App_613066734_18015580145811044_2264946912327460061_n_mb97r2.jpg"
-                    alt="Celebration Hampers">
-
+                    <!-- Duplicate for seamless loop -->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577568/SaveClip.App_617072736_18016214102811044_6106693166475645136_n_mj0t5j.jpg"
+                            alt="Baby Gifts">
+                    </div>
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577568/SaveClip.App_617106173_18016202414811044_9048638770216306426_n_zqdjri.jpg"
+                            alt="Wedding Favors">
+                    </div>
+                </div>
             </div>
 
-            <!-- Image 14-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579445/SaveClip.App_610577237_18015439778811044_4627777228758731604_n_dewy8s.jpg"
-                    alt="Celebration Hampers">
+            <!-- SECOND ROW - Right to Left -->
+            <div class="collection-row">
+                <div class="collection-cards-wrapper">
 
-            </div>
+                    <!-- Row 2: Image 1-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577569/SaveClip.App_607345046_18014242304811044_2889242814728296447_n_hqiotv.jpg"
+                            alt="Celebration Hampers">
+                    </div>
+                    <!-- Row 2: Image 2-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768578267/SaveClip.App_615871790_18015806546811044_715024005862194504_n_ddavm5.jpg"
+                            alt="Celebration Hampers">
+                    </div>
+                    <!-- Row 2: Image 3-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579828/SaveClip.App_613066734_18015580145811044_2264946912327460061_n_mb97r2.jpg"
+                            alt="Celebration Hampers">
+                    </div>
+                    <!-- Row 2: Image 4-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579445/SaveClip.App_610577237_18015439778811044_4627777228758731604_n_dewy8s.jpg"
+                            alt="Celebration Hampers">
+                    </div>
+                    <!-- Row 2: Image 5-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579447/SaveClip.App_613033966_18015546284811044_3403712089240146671_n_pnryml.jpg"
+                            alt="Celebration Hampers">
+                    </div>
+                    <!-- Row 2: Image 6-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579446/SaveClip.App_612270882_18015545714811044_1876204964975215991_n_srwcc0.jpg"
+                            alt="Celebration Hampers">
+                    </div>
+                    <!-- Row 2: Image 7-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577569/SaveClip.App_617475857_18016214234811044_5744671407919493347_n_kswanc.jpg"
+                            alt="Celebration Hampers">
+                    </div>
+                    <!-- Row 2: Image 8-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579445/SaveClip.App_612057766_18015461738811044_924928806087309122_n_yiyaph.jpg"
+                            alt="Celebration Hampers">
+                    </div>
+                    <!-- Row 2: Image 9-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577567/SaveClip.App_616320734_18016112279811044_8384857091884135083_n_kfrlp7.jpg"
+                            alt="Celebration Hampers">
+                    </div>
+                    <!-- Row 2: Image 10-->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577567/SaveClip.App_617386557_18016112213811044_3660899026903977454_n_l0rhra.jpg"
+                            alt="Celebration Hampers">
+                    </div>
 
-            <!-- Image 15-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579447/SaveClip.App_613033966_18015546284811044_3403712089240146671_n_pnryml.jpg"
-                    alt="Celebration Hampers">
-
-            </div>
-
-            <!-- Image 16-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579446/SaveClip.App_612270882_18015545714811044_1876204964975215991_n_srwcc0.jpg"
-                    alt="Celebration Hampers">
-
-            </div>
-
-            <!-- Image 17-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577569/SaveClip.App_617475857_18016214234811044_5744671407919493347_n_kswanc.jpg"
-                    alt="Celebration Hampers">
-
-            </div>
-
-            <!-- Image 18-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768579445/SaveClip.App_612057766_18015461738811044_924928806087309122_n_yiyaph.jpg"
-                    alt="Celebration Hampers">
-
-            </div>
-
-            <!-- Image 19-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577567/SaveClip.App_616320734_18016112279811044_8384857091884135083_n_kfrlp7.jpg"
-                    alt="Celebration Hampers">
-
-            </div>
-            <!-- Image 20-->
-            <div class="collection-card">
-                <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577567/SaveClip.App_617386557_18016112213811044_3660899026903977454_n_l0rhra.jpg"
-                    alt="Celebration Hampers">
-
+                    <!-- Duplicate for seamless loop -->
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768577569/SaveClip.App_607345046_18014242304811044_2889242814728296447_n_hqiotv.jpg"
+                            alt="Celebration Hampers">
+                    </div>
+                    <div class="collection-card">
+                        <img src="https://res.cloudinary.com/dq0yotsnk/image/upload/v1768578267/SaveClip.App_615871790_18015806546811044_715024005862194504_n_ddavm5.jpg"
+                            alt="Celebration Hampers">
+                    </div>
+                </div>
             </div>
         </div>
     </section>
-
+    <br><br><br>
 
     <br>
     <!-- CUSTOM GIFT CTA -->
     <section id="cta" class="cta">
         <h2>Create Your Own Gift</h2><br>
-        <p>Design a luxury hamper that reflects your emotions. <br>
-            Choose from our premium selection and add personal touches to make it truly special.</p>
-        <button id="btn3" class="primary-btn">Start Custom Order</button>
+        <p id="p2"> Design a luxury hamper that reflects your emotions. </p>
+        <p id="p3"> Choose from our premium selection and add personal touches to make it truly special.</p>
+
+        <br> <button id="btn3" class="primary-btn">Start Custom Order</button>
     </section>
-    <br><br><br><br><br>
+    <br><br><br>
 
     <!-- ABOUT PREVIEW -->
-    <section id="sec1" class="about">
-        <h2>About Martini by Nidhi</h2>
-        <p>
-            We create elegant, personalized, and premium gift hampers designed to celebrate emotions, occasions, and
-            unforgettable moments. <br> Each gift is thoughtfully curated with attention to detail, ensuring it tells a
-            story
-            and creates lasting memories.
-        </p>
-        <br>
-        <!-- WHY CHOOSE US -->
-        <section id="sec2" class="features">
-            <div class="feature-card">
-                <i class="fas fa-gem"></i>
-                <h3>Premium Products</h3>
-                <p>Only the finest quality items selected for your special moments</p>
-            </div>
-            <div class="feature-card">
-                <i class="fas fa-heart"></i>
-                <h3>Personalized Gifting</h3>
-                <p>Customized to reflect the recipient's personality and your emotions</p>
-            </div>
-            <div class="feature-card">
-                <i class="fas fa-box-open"></i>
-                <h3>Elegant Packaging</h3>
-                <p>Beautiful presentation that makes the unboxing experience memorable</p>
-            </div>
-            <div class="feature-card">
-                <i class="fas fa-hands"></i>
-                <h3>Handcrafted With Love</h3>
-                <p>Each hamper is carefully assembled with attention to every detail</p>
-            </div>
-        </section>
+   
+        <section id="sec1" class="about">
+             <div id="div23" class="about23">
+            <h2>About Martini by Nidhi</h2>
+            <p>
+                We create elegant, personalized, and premium gift hampers designed to celebrate emotions, occasions, and
+                unforgettable moments. <br> Each gift is thoughtfully curated with attention to detail, ensuring it
+                tells a
+                story
+                and creates lasting memories.
+            </p>
+    </div>
+    <br><br><br>
+    <!-- WHY CHOOSE US -->
+    <section id="sec2" class="features">
+        <div class="feature-card">
+            <i class="fas fa-gem"></i>
+            <h3>Premium Products</h3>
+            <p>Only the finest quality items selected for your special moments</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-heart"></i>
+            <h3>Personalized Gifting</h3>
+            <p>Customized to reflect the recipient's personality and your emotions</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-box-open"></i>
+            <h3>Elegant Packaging</h3>
+            <p>Beautiful presentation that makes the unboxing experience memorable</p>
+        </div>
+        <div class="feature-card">
+            <i class="fas fa-hands"></i>
+            <h3>Handcrafted With Love</h3>
+            <p>Each hamper is carefully assembled with attention to every detail</p>
+        </div>
+    </section>
+    <br><br><br><br><br><br>
     </section>
 
 

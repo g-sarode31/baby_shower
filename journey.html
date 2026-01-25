@@ -47,7 +47,7 @@
             justify-content: space-between;
             align-items: center;
             padding: 15px 60px;
-            background: rgba(255, 255, 255, 0.98);
+           background: rgba(210, 175, 199, 0.98);
             border-bottom: 1px solid rgba(218, 20, 103, 0.1);
             position: fixed;
             top: 0;
@@ -61,7 +61,7 @@
 
         header.scrolled {
             padding: 10px 60px;
-            background: rgba(255, 255, 255, 0.98);
+           background: rgba(210, 175, 199, 0.98);
             box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
         }
 
@@ -75,11 +75,11 @@
         }
 
         .logo-image {
-            height: 60px;
-            width: 60px;
+            height: 80px;
+            width: 80px;
             border-radius: 80%;
             padding: 2px;
-            background: linear-gradient(135deg, #c642b4 100%);
+            background: linear-gradient(135deg, #fefdfe 100%);
             display: flex;
             align-items: center;
             justify-content: center;
@@ -88,9 +88,9 @@
         }
 
         .logo img {
-            height: 50px;
-            width: 50px;
-            border-radius: 50%;
+            height: 70px;
+            width: 70px;
+            border-radius: 80%;
             object-fit: cover;
             filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.2));
             transition: all 0.3s ease;
@@ -102,11 +102,33 @@
 
         .logo-text {
             font-family: 'Playfair Display', serif;
-            font-size: 24px;
+            max-width: 500px;
+            font-style: oblique;
+            font-size: 35px;
             font-weight: 700;
             color: #933d75;
             letter-spacing: 0.5px;
             white-space: nowrap;
+
+            /* 1. Define the colors */
+            background: linear-gradient(to right, #b10b7a, #a9137c, #dad5d8, #ffffff, #b40780, #c013a9, #af038d);
+            background-size: 200% auto;
+
+            /* 2. Clip background to text */
+            -webkit-background-clip: text;
+            background-clip: text;
+
+            /* 3. Make text transparent to show background */
+            -webkit-text-fill-color: transparent;
+
+            /* 4. Animate the gradient */
+            animation: shine 5s linear infinite;
+        }
+
+        @keyframes shine {
+            to {
+                background-position: 200% center;
+            }
         }
 
         nav {
@@ -119,7 +141,7 @@
             text-decoration: none;
             color: #555;
             font-weight: 500;
-            font-size: 16px;
+            font-size: 23px;
             transition: all 0.3s ease;
             position: relative;
             padding: 5px 0;
@@ -173,25 +195,27 @@
             background-position: center;
             margin-top: -10px;
             color: white;
-            height: 200px;
+            height: 280px;
+            width: 100%;
             border-radius: 0 0 40px 40px;
             position: relative;
             overflow: hidden;
         }
 
         .journey-hero h1 {
-            font-size: 47px;
+            font-size: 65px;
             margin-bottom: 20px;
             margin-top: -15px;
+            color: white;
             text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
             animation: fadeInDown 0.8s ease-out;
         }
 
         .journey-hero p {
-            font-size: 18px;
+            font-size: 25px;
             font-family: 'Dancing Script', cursive;
             font-style: oblique;
-            max-width: 700px;
+            max-width: 1200px;
             margin: -5px auto 30px;
             opacity: 0.9;
             color: #e4dee4;
@@ -232,7 +256,7 @@
         }
 
         .section-title {
-            font-size: 42px;
+            font-size: 60px;
             margin-bottom: 25px;
             color: #933d75;
             position: relative;
@@ -251,8 +275,10 @@
         }
 
         .section-subtitle {
-            font-size: 18px;
-            max-width: 700px;
+            font-size: 25px;
+            max-width: 900px;
+            font-family: Dancing Script, cursive;
+            font-style:oblique;
             margin: 0 auto 50px;
             color: #666;
         }
@@ -268,7 +294,8 @@
             position: relative;
             border-radius: 15px;
             overflow: hidden;
-            aspect-ratio: 1;
+            aspect-ratio: 2/1;
+            border-radius: 15px 50px 15px 50px;
             box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
             transition: all 0.4s ease;
             animation: fadeInScale 0.6s ease-out backwards;
@@ -347,7 +374,7 @@
 
         .instagram-caption {
             color: white;
-            font-size: 14px;
+            font-size: 15px;
             text-align: left;
             margin-bottom: 10px;
             display: -webkit-box;
@@ -387,7 +414,8 @@
 
         .highlight-card {
             background: white;
-            border-radius: 15px;
+            border-radius: 10px 40px 10px 40px;
+    
             padding: 40px 25px;
             text-align: center;
             box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
@@ -427,11 +455,16 @@
             margin: 0 auto 25px;
             font-size: 32px;
             color: white;
-            transition: all 0.3s ease;
+            transition: all 0.5s ease;
         }
 
         .highlight-card:hover .highlight-icon {
             transform: rotate(360deg) scale(1.1);
+        }
+        .highlight-card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1);
+            border: 4px solid #da1467;
         }
 
         .highlight-card h3 {
@@ -579,7 +612,7 @@
             text-align: center;
             background: linear-gradient(135deg, #933d75 0%, #da1467 100%);
             color: white;
-            border-radius: 30px;
+            border-radius: 40px 40px 40px 40px;
             margin: 60px auto;
             max-width: 1200px;
         }
@@ -591,7 +624,7 @@
 
         .instagram-cta p {
             font-size: 18px;
-            max-width: 700px;
+            max-width: 900px;
             margin: 0 auto 40px;
             opacity: 0.9;
         }
@@ -648,11 +681,11 @@
             transform: translateY(-3px) scale(1.05);
         }
 
-        /* FOOTER */
+         /* FOOTER */
         footer {
             padding: 60px 60px 30px;
-            background: #1a1a1a;
-            color: #ddd;
+            background: rgba(210, 175, 199, 0.98);
+            color: #555;
         }
 
         .footer-content {
@@ -663,9 +696,9 @@
         }
 
         .footer-column h3 {
-            font-size: 20px;
+            font-size: 30px;
             margin-bottom: 25px;
-            color: white;
+            color: #555;
             position: relative;
             padding-bottom: 10px;
         }
@@ -673,29 +706,33 @@
         .footer-column h3::after {
             content: '';
             position: absolute;
-            width: 40px;
-            height: 2px;
-            background: #da1467;
+            width: 80px;
+            height: 3px;
+            background: #555;
             bottom: 0;
-            left: 0;
+            left: 8%;
+            margin: 0 auto;
         }
 
         .footer-column p,
         .footer-column a {
-            color: #aaa;
+            color: #555;
             margin-bottom: 12px;
             display: block;
+            font-size:20px;
             text-decoration: none;
             transition: color 0.3s ease;
+            font-family: 'Dancing Script', cursive;
+            font-style: oblique;
         }
 
         .footer-column a:hover {
-            color: #da1467;
+            color: #e10b64;
         }
 
         .social-icons {
             display: flex;
-            gap: 15px;
+            gap: 50px;
             margin-top: 20px;
         }
 
@@ -720,11 +757,12 @@
         .footer-bottom {
             text-align: center;
             padding-top: 30px;
+            font-family: 'Dancing Script', cursive;
+            font-style: oblique;
             border-top: 1px solid #333;
             color: #888;
             font-size: 14px;
         }
-
         /* ANIMATIONS */
         @keyframes fadeInUp {
             from {
@@ -944,9 +982,9 @@
         <nav>
             <div class="nav-links">
                 <a href="index.html">Home</a>
-                <a href="index.html#sec1">About</a>
                 <a href="index.html#collections">Collections</a>
                 <a href="index.html#cta">Custom Gifting</a>
+                 <a href="index.html#sec1">About</a>
                 <a href="journey.html" class="active">Follow Journey</a>
                 <a href="index.html#contact-section">Contact</a>
             </div>
@@ -957,33 +995,25 @@
     <!-- JOURNEY HERO -->
     <section class="journey-hero">
         <h1>Follow Our Journey</h1>
-        <p>Experience the art of luxury gifting through our Instagram. From behind-the-scenes to final creations, join
-            our community of gift enthusiasts.</p>
+       
+        <p>From behind-the-scenes to final creations, join our community of gift enthusiasts. 
+         <br> Experience the art of luxury gifting through our Instagram.</p>
        
     </section>
 
     <!-- INSTAGRAM FEED -->
     <section class="instagram-feed">
-        <h2 class="section-title">Latest From Instagram</h2>
-        <p class="section-subtitle">Discover our recent creations, happy customer moments, and gift inspirations</p>
-
+        <br><br>
         <div class="instagram-grid" id="instagramFeed">
             <!-- Instagram posts will be loaded here -->
         </div>
-
-       
     </section>
-
-
-
-
-
 
     <!-- HIGHLIGHTS SECTION -->
     <section class="highlights-section">
         <h2 class="section-title">Our Instagram Highlights</h2>
         <p class="section-subtitle">Explore curated collections from our Instagram stories</p>
-
+<br>
         <div class="highlights-grid">
             <div class="highlight-card">
                 <div class="highlight-icon">
@@ -1198,7 +1228,7 @@
         }
 
         // Initialize Instagram feed
-        window.addEventListener('DOMContentLoaded', () => {
+        document.addEventListener('DOMContentLoaded', () => {
             loadInstagramPosts();
 
             // Header scroll effect
